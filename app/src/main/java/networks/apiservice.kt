@@ -1,27 +1,14 @@
-package com.example.mundomascota.network
+package networks
 
+
+import models.ApiResponse
+import models.CompraRequest
+import models.LoginRequest
+import models.UsuarioRequest
 import retrofit2.Response
 import retrofit2.http.Body
 import retrofit2.http.GET
 import retrofit2.http.POST
-
-data class UsuarioRequest(
-    val nombre: String,
-    val correo: String,
-    val fotoUrl: String? = null,
-    val telefono: String
-)
-
-data class CompraRequest(
-    val usuarioId: String,
-    val productos: String,
-    val telefono: Int,
-    val total: Double
-)
-
-data class ApiResponse(
-    val mensaje: String
-)
 
 interface ApiService {
     @POST("usuarios")
@@ -32,4 +19,8 @@ interface ApiService {
 
     @GET("compras")
     suspend fun obtenerHistorial(): Response<List<CompraRequest>>
+
+    @POST("login")
+    suspend fun login(@Body body: LoginRequest): Response<ApiResponse>
+
 }

@@ -10,12 +10,13 @@ import java.util.*
 
 class ControladorItemCarrito(private val context: Context) {
 
-    private val prefs = context.getSharedPreferences("carrito_actual", Context.MODE_PRIVATE)
+    private val prefsCarrito = context.getSharedPreferences("carrito_actual", Context.MODE_PRIVATE)
+    private val prefsHistorial = context.getSharedPreferences("historial_app", Context.MODE_PRIVATE)
     private val gson = Gson()
 
     // === CARRITO ACTUAL (GUARDADO EN DISCO) ===
     fun obtenerTodosLosItems(): List<ItemCarrito> {
-        val json = prefs.getString("items_carrito", null) ?: return emptyList()
+        val json = prefsCarrito.getString("items_carrito", null) ?: return emptyList()
         return try {
             val type = object : TypeToken<List<ItemCarrito>>() {}.type
             gson.fromJson(json, type) ?: emptyList()
@@ -48,28 +49,47 @@ class ControladorItemCarrito(private val context: Context) {
         guardarCarrito(items)
     }
 
-    fun limpiarCarrito() {
-        prefs.edit().remove("items_carrito").apply()
+    fun limpiarHistorial() {
+        context.getSharedPreferences("historial_app", Context.MODE_PRIVATE)
+            .edit()
+            .remove("historial")
+            .apply()
     }
 
     private fun guardarCarrito(items: List<ItemCarrito>) {
-        prefs.edit().putString("items_carrito", gson.toJson(items)).apply()
+        prefsCarrito.edit().putString("items_carrito", gson.toJson(items)).apply()
     }
 
     fun obtenerTotalCompra(): Double = obtenerTodosLosItems().sumOf { it.obtenerSubtotal() }
 
     // === HISTORIAL DE COMPRAS (GUARDADO EN DISCO) ===
+
+    // Guarda compra del carrito (si existe)
     fun guardarCompraEnHistorial() {
         val items = obtenerTodosLosItems()
         if (items.isEmpty()) return
 
-        val productos = items.map { "${it.Producto.Nombre} x${it.Cantidad}" }.joinToString(", ")
+        val productos = items.joinToString(", ") { "${it.Producto.Nombre} x${it.Cantidad}" }
         val total = obtenerTotalCompra()
+
+        guardarCompraBase(productos, total)
+    }
+
+    // ✅ Guarda compra directa (sin carrito) -> para tu PagoActivity
+    fun guardarCompraDirecta(producto: String, total: Double) {
+        if (producto.isBlank() || total <= 0) return
+        guardarCompraBase(producto, total)
+    }
+
+    // Método común para guardar en historial
+    private fun guardarCompraBase(productos: String, total: Double) {
         val fecha = SimpleDateFormat("dd MMM yyyy - HH:mm", Locale("es", "CR")).format(Date())
+        val nuevaCompra = Compra(
+            fecha = fecha,
+            productos = productos,
+            total = "₡ ${String.format("%.0f", total)}"
+        )
 
-        val nuevaCompra = Compra(fecha, productos, "₡ ${String.format("%.0f", total)}")
-
-        val prefsHistorial = context.getSharedPreferences("historial_app", Context.MODE_PRIVATE)
         val listaActual = obtenerHistorialCompras().toMutableList()
         listaActual.add(0, nuevaCompra)
 
@@ -79,8 +99,7 @@ class ControladorItemCarrito(private val context: Context) {
     }
 
     fun obtenerHistorialCompras(): List<Compra> {
-        val prefs = context.getSharedPreferences("historial_app", Context.MODE_PRIVATE)
-        val json = prefs.getString("historial", null) ?: return emptyList()
+        val json = prefsHistorial.getString("historial", null) ?: return emptyList()
         return try {
             val type = object : TypeToken<List<Compra>>() {}.type
             gson.fromJson(json, type) ?: emptyList()

@@ -31,22 +31,42 @@
             android:gravity="center" />
     </LinearLayout>
 
-    <!-- LISTA DE COMPRAS -->
-    <androidx.recyclerview.widget.RecyclerView
-        android:id="@+id/rvHistorial"
+    <!-- CONTENEDOR: lista + empty (uno encima del otro) -->
+    <FrameLayout
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:padding="16dp"
-        android:clipToPadding="false" />
+        android:layout_height="match_parent">
 
-    <!-- MENSAJE CUANDO ESTÁ VACÍO -->
-    <TextView
-        android:id="@+id/tvEmpty"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="Aún no tienes compras 🛒"
-        android:textSize="20sp"
-        android:textColor="#888888"
-        android:layout_gravity="center"
-        android:visibility="gone" />
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/rvHistorial"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:padding="16dp"
+            android:clipToPadding="false" />
+
+        <TextView
+            android:id="@+id/tvEmpty"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Aún no tienes compras 🛒"
+            android:textSize="20sp"
+            android:textColor="#888888"
+            android:layout_gravity="center"
+            android:visibility="gone"
+            android:padding="16dp" />
+
+        <Button
+            android:id="@+id/btnLimpiarHistorial"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_margin="16dp"
+            android:layout_gravity="end|bottom"
+            android:text="Limpiar historial"
+            android:backgroundTint="#D32F2F"
+            android:textColor="#FFFFFF"/>
+
+
+
+
+    </FrameLayout>
+
 </LinearLayout>
