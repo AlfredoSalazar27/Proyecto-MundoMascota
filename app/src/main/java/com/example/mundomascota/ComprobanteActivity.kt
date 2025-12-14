@@ -18,8 +18,6 @@ class ComprobanteActivity : AppCompatActivity() {
 
         // === VER HISTORIAL SIN SALIR ===
         findViewById<MaterialButton>(R.id.btnVerHistorial).setOnClickListener {
-            // GUARDAR LA COMPRA ACTUAL EN HISTORIAL
-            controlador.guardarCompraEnHistorial()
 
             // ABRIR HISTORIAL (NO SE CIERRA LA APP)
             startActivity(Intent(this, HistorialActivity::class.java))
@@ -27,11 +25,9 @@ class ComprobanteActivity : AppCompatActivity() {
 
         // === SALIR (GUARDA Y CIERRA) ===
         findViewById<MaterialButton>(R.id.btnSalir).setOnClickListener {
-            // GUARDAR HISTORIAL
-            controlador.guardarCompraEnHistorial()
 
-            // LIMPIAR CARRITO
-            controlador.limpiarCarrito()
+
+
 
             // IR A DESPEDIDA Y CERRAR TODO
             val intent = Intent(this, DespedidaActivity::class.java)

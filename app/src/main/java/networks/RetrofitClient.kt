@@ -1,10 +1,12 @@
-package com.example.mundomascota.network
+package networks
+
 
 import retrofit2.Retrofit
 import retrofit2.converter.gson.GsonConverterFactory
 
 object RetrofitClient {
-    private const val BASE_URL = "https://mundomascota-api.onrender.com/"
+    private const val BASE_URL = "https://mundomascota-api.onrender.com/api/"
+
 
     val apiService: ApiService by lazy {
         Retrofit.Builder()

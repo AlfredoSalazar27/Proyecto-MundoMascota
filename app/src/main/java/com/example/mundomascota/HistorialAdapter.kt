@@ -7,6 +7,7 @@ import android.view.ViewGroup
 import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
 
+
 class HistorialAdapter(private val compras: List<Compra>) :
     RecyclerView.Adapter<HistorialAdapter.ViewHolder>() {
 
@@ -18,7 +19,7 @@ class HistorialAdapter(private val compras: List<Compra>) :
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ViewHolder {
         val view = LayoutInflater.from(parent.context)
-            .inflate(R.layout.activity_item_compras, parent, false)
+            .inflate(R.layout.activity_item_compras, parent, false)   // ✅ AQUÍ
         return ViewHolder(view)
     }
 

@@ -25,13 +25,15 @@ import java.util.*
 import java.util.concurrent.Executors
 
 // IMPORTS DE RETROFIT
-import com.example.mundomascota.network.RetrofitClient
-import com.example.mundomascota.network.UsuarioRequest
+import networks.RetrofitClient
+import models.UsuarioRequest
 
 class RegistroActivity : AppCompatActivity() {
 
     // === VISTAS ===
     private lateinit var etId: EditText
+    private lateinit var etUsuario: EditText
+    private lateinit var etContrasena: EditText
     private lateinit var etNombre: EditText
     private lateinit var etPrimerApellido: EditText
     private lateinit var etSegundoApellido: EditText
@@ -138,13 +140,20 @@ class RegistroActivity : AppCompatActivity() {
 
         CoroutineScope(Dispatchers.IO).launch {
             try {
-                val response = RetrofitClient.apiService.registrarUsuario(
-                    UsuarioRequest(
-                        nombre = etNombre.text.toString().trim(),
-                        correo = etCorreo.text.toString().trim(),
-                        telefono = etTelefono.text.toString().trim()
-                    )
+                val request = UsuarioRequest(
+                    cedula = etId.text.toString().trim(),
+                    usuario = etUsuario.text.toString().trim(),
+                    contrasena = etContrasena.text.toString().trim(),
+                    nombre = etNombre.text.toString().trim(),
+                    primerApellido = etPrimerApellido.text.toString().trim(),
+                    segundoApellido = etSegundoApellido.text.toString().trim(),
+                    fechaNacimiento = etFechaNacimiento.text.toString().trim(),
+                    correo = etCorreo.text.toString().trim(),
+                    telefono = etTelefono.text.toString().trim() // opcional
                 )
+
+                val response = RetrofitClient.apiService.registrarUsuario(request)
+
 
                 withContext(Dispatchers.Main) {
                     if (response.isSuccessful) {
